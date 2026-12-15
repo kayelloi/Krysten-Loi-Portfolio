@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Krysten Loi</title>
+  <meta name="description" content="Krysten Loi: designer forging digital thunder." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- atmosphere layers -->
+  <div class="sky" aria-hidden="true"></div>
+  <canvas id="storm" aria-hidden="true"></canvas>
+  <div class="flash" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"><svg class="bolt-outline" viewBox="0 0 18 26" aria-hidden="true"><path d="M11 1 1 15h7l-2 10L17 9.5h-7l1-8.5z"/></svg></div>
+  <div class="veil" aria-hidden="true"></div>
+
+  <!-- preloader (first visit per session only) -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-kanji">雷</div>
+      <div class="loader-meta"><span>Charging <b data-pct>0%</b></span></div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <a href="index.html" class="brand" aria-label="krysten.loi, home">krysten<span>.</span>loi</a>
+    <nav aria-label="Main"><ul class="nav-links"><li><a href="index.html" data-scramble>Home</a></li><li><a href="highlights.html" data-scramble>Highlights</a></li><li><a href="gallery.html" data-scramble>Gallery</a></li><li><a href="about.html" data-scramble aria-current="page">About</a></li></ul></nav>
+    <button class="nav-bolt" type="button" aria-label="Connect with Krysten" aria-expanded="false" aria-haspopup="dialog"><svg viewBox="0 0 18 26" aria-hidden="true"><path d="M11 0 0 15h7l-2 11L18 9h-7l2-9z"/></svg></button>
+    <div class="connect" role="dialog" aria-label="Connect with Krysten" aria-hidden="true">
+      <p class="connect-label">Let's connect</p>
+      <div class="connect-row">
+        <a class="connect-link" href="mailto:krystendotel@gmail.com"><span class="connect-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span><small>Email</small>krystendotel@gmail.com</span></a>
+        <button class="connect-copy" type="button" data-copy="krystendotel@gmail.com">Copy</button>
+      </div>
+      <div class="connect-row">
+        <a class="connect-link" href="https://linkedin.com/in/krysten-loi/" target="_blank" rel="noopener"><span class="connect-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6S16 11.3 16 13v3"/></svg></span><span><small>LinkedIn</small>in/krysten-loi</span></a>
+        <span class="connect-arrow" aria-hidden="true">↗</span>
+      </div>
+    </div>
+    <button class="menu-btn" type="button">Menu</button>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <h1 class="rumble" data-split>About<span class="gold">.</span></h1>
+      <p class="hey reveal">Hey, I'm <span>Krysten</span></p>
+    </section>
+    <section class="about-grid">
+      <div class="portrait reveal"><figure class="media "><img src="images/portrait.webp" alt="Portrait of Krysten Loi" loading="lazy" /></figure></div>
+      <div class="about-copy">
+        <p class="lede reveal">I'm a designer who creates thunder (雷) through sharp presence, controlled energy, and ideas that leave an impact.</p>
+        <p class="reveal">My work lives between refinement and momentum across branding, content, and digital experiences.</p>
+        <p class="reveal">I'm often inspired by movement, culture, music, and anything with undeniable taste.</p>
+      </div>
+    </section>
+    <section class="section philosophy" data-zap><svg class="zap" aria-hidden="true"></svg>
+      <p class="label reveal philo-label">Brand philosophy</p>
+      <p class="philo-main reveal philo-lit">Bridging the gap between artistic abstraction and digital culture, creating designs that resonate with the intensity of an <em>electric charge.</em></p>
+      <p class="philo-quote reveal"><span class="philo-text">Minimalism is not the absence of energy, but its concentration.</span></p>
+    </section>
+    <section class="section arsenal">
+      <div class="arsenal-head reveal"><p class="label">Skills &amp; tools</p><h2>The<br />arsenal</h2></div>
+      <div class="arsenal-body">
+        <p class="skill-words" data-skillwords><span class="sw">UX / UI Design</span><span class="sw">Video Editing</span><span class="sw">Marketing</span><span class="sw">Graphic Design</span><span class="sw">Photography</span><span class="sw">Wireframes</span><span class="sw">Javascript</span><span class="sw">HTML & CSS</span></p>
+        <ul class="tool-grid"><li class="tool-tile" style="--brand:#A259FF"><span class="tool-ico"><img src="images/icons/figma.jpg" alt="" data-icon /><b>Fg</b></span><span class="tool-name">Figma</span></li><li class="tool-tile" style="--brand:#FF9A00"><span class="tool-ico"><img src="images/icons/illustrator.jpg" alt="" data-icon /><b>Ai</b></span><span class="tool-name">Illustrator</span></li><li class="tool-tile" style="--brand:#31A8FF"><span class="tool-ico"><img src="images/icons/photoshop.jpg" alt="" data-icon /><b>Ps</b></span><span class="tool-name">Photoshop</span></li><li class="tool-tile" style="--brand:#FF4F4F"><span class="tool-ico"><img src="images/icons/adobe-express.jpg" alt="" data-icon /><b>Ex</b></span><span class="tool-name">Express</span></li><li class="tool-tile" style="--brand:#FF3366"><span class="tool-ico"><img src="images/icons/indesign.jpg" alt="" data-icon /><b>Id</b></span><span class="tool-name">InDesign</span></li><li class="tool-tile" style="--brand:#9999FF"><span class="tool-ico"><img src="images/icons/premiere-pro.jpg" alt="" data-icon /><b>Pr</b></span><span class="tool-name">Premiere Pro</span></li><li class="tool-tile" style="--brand:#00005A"><span class="tool-ico"><img src="images/icons/audition.jpg" alt="" data-icon /><b>Au</b></span><span class="tool-name">Audition</span></li><li class="tool-tile" style="--brand:#00C4CC"><span class="tool-ico"><img src="images/icons/canva.jpg" alt="" data-icon /><b>Ca</b></span><span class="tool-name">Canva</span></li><li class="tool-tile" style="--brand:#23A9F2"><span class="tool-ico"><img src="images/icons/vscode.jpg" alt="" data-icon /><b>VS</b></span><span class="tool-name">Visual Studio Code</span></li><li class="tool-tile" style="--brand:#FFFFFF"><span class="tool-ico"><img src="images/icons/github.jpg" alt="" data-icon /><b>GH</b></span><span class="tool-name">GitHub</span></li><li class="tool-tile" style="--brand:#EB1F1F"><span class="tool-ico"><img src="images/icons/sitecore.jpg" alt="" data-icon /><b>Sc</b></span><span class="tool-name">Sitecore</span></li><li class="tool-tile" style="--brand:#7B68EE"><span class="tool-ico"><img src="images/icons/clickup.jpg" alt="" data-icon /><b>Cu</b></span><span class="tool-name">ClickUp</span></li><li class="tool-tile" style="--brand:#2B7CD3"><span class="tool-ico"><img src="images/icons/word.jpg" alt="" data-icon /><b>W</b></span><span class="tool-name">Word</span></li><li class="tool-tile" style="--brand:#D35230"><span class="tool-ico"><img src="images/icons/powerpoint.jpg" alt="" data-icon /><b>P</b></span><span class="tool-name">PowerPoint</span></li><li class="tool-tile" style="--brand:#21A366"><span class="tool-ico"><img src="images/icons/excel.jpg" alt="" data-icon /><b>X</b></span><span class="tool-name">Excel</span></li><li class="tool-tile" style="--brand:#4F6BED"><span class="tool-ico"><img src="images/icons/clarity.jpg" alt="" data-icon /><b>Cl</b></span><span class="tool-name">Clarity</span></li></ul>
+      </div>
+    </section>
+    <section class="section experiences" data-grid>
+      <div class="arsenal-head reveal"><p class="label">Experience</p><h2>Power<br />grid</h2></div>
+      <div class="grid-wrap">
+        <svg class="wire" aria-hidden="true" preserveAspectRatio="none"><path class="wire-glow" /><path class="wire-base" /><path class="wire-live" /></svg>
+        <ul class="nodes"><li class="node" style="--i:0" title="Hatch"><span class="node-tile"><figure class="media logo"><img src="images/experience-hatch.jpg" alt="Hatch logo" loading="lazy" /></figure></span></li><li class="node" style="--i:1" title="Microart Services Inc."><span class="node-tile"><figure class="media logo"><img src="images/experience-microart.jpg" alt="Microart Services Inc. logo" loading="lazy" /></figure></span></li><li class="node" style="--i:2" title="Hazy Dance Crew"><span class="node-tile"><figure class="media logo"><img src="images/experience-hazy.jpg" alt="Hazy Dance Crew logo" loading="lazy" /></figure></span></li><li class="node" style="--i:3" title="Haebeat Dance Crew"><span class="node-tile"><figure class="media logo"><img src="images/experience-haebeat.jpg" alt="Haebeat Dance Crew logo" loading="lazy" /></figure></span></li><li class="node" style="--i:4" title="Formula Nano"><span class="node-tile"><figure class="media logo"><img src="images/experience-formula-nano.jpg" alt="Formula Nano logo" loading="lazy" /></figure></span></li><li class="node" style="--i:5" title="Jade"><span class="node-tile"><figure class="media logo"><img src="images/experience-jade.jpg" alt="Jade logo" loading="lazy" /></figure></span></li><li class="node" style="--i:6" title="BKDC (Bayview K-Pop Dance Club)"><span class="node-tile"><figure class="media logo"><img src="images/experience-bkdc.jpg" alt="BKDC (Bayview K-Pop Dance Club) logo" loading="lazy" /></figure></span></li><li class="node" style="--i:7" title="Bayview Yearbook Committee"><span class="node-tile"><figure class="media logo"><img src="images/experience-bayview-yearbook.jpg" alt="Bayview Yearbook Committee logo" loading="lazy" /></figure></span></li></ul>
+      </div>
+    </section>
+    <section class="section cta">
+      <p class="label reveal">Say hi</p>
+      <h2 class="rumble" data-split><span class="thin">Strike</span>first</h2>
+      <div class="cta-links"><a class="mail" href="mailto:krystendotel@gmail.com" data-magnetic>krystendotel@gmail.com</a><a class="mail" href="https://linkedin.com/in/krysten-loi/" target="_blank" rel="noopener" data-magnetic>LinkedIn ↗</a></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="label">© kl.designs</span>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
