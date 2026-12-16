@@ -892,7 +892,7 @@ body:not(.has-cursor) .cursor, body:not(.has-cursor) .cursor-ring { display: non
 .yt-lb-play {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 16px 24px !important; border-radius: 999px;
   background: var(--gold); color: #fff !important; font: 600 15px/1 var(--mono) !important; letter-spacing: .08em; text-transform: uppercase;
-  box-shadow: 0 0 40px rgba(77,117,216,.55); transition: scale .3s var(--ease);
+  box-shadow: 0 0 40px rgba(77,117,216,.55); transition: scale .3s var(--ease); white-space: nowrap;
 }
 .yt-lb-play:hover { scale: 1.06; }
 @media (max-width: 700px) {

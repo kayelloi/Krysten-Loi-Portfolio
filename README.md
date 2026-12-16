@@ -16,15 +16,15 @@ Every image slot shows a placeholder with its expected filename until the file e
 - Highlights page: the supplied images and three videos are included in images/.
   Visual Identity uses h1-visible, h1-flowstate, h1-refraction, h1-boundaries, h1-sketches and h1-ai-*.
   The Quiet Game uses h2-thumbnail, h2-shoes, h2-huddle, h2-drill, h2-sideline and h2-software.
-  The Quiet Game thumbnail opens the YouTube player on the hosted website; the ClickUp preview links to YouTube.
+  The Quiet Game thumbnail opens YouTube in a new tab.
   Luxury in d'Alba uses h3-product, dalba-reel-01..03.mp4 and h3-logo-*, h3-packaging-*,
   h3-merch-*, h3-style-*, h3-typography and h3-color-palette. See highlights.html for file extensions.
 - Gallery Digital Build is done (images/gallery/): Snowday opens its Figma prototype, WhatsApp opens a
   13-page deck viewer (whatsapp-01..13.webp + the PDF) with clickable prototype hotspots on pages 5 and 6,
-  Eggscape The Belt and Dux Paint play their YouTube videos in the viewer.
+  Eggscape The Belt and Dux Paint open their YouTube videos in a new tab.
 - Gallery Visual Design: four original PDFs and their rendered pages live in images/gallery/visual-*.
   The viewer adapts to portrait pages and landscape spreads; Patchwork page 15 links to its supplemental Figma board.
-- Gallery Video Production (12 YouTube tiles) and Photography Captures (10 photos) are filled; titles live in gallery.html.
+- Video Production: all YouTube videos open in a new tab. Photography Captures has 10 photos.
 - Long PDF decks load as a few stacked page sheets (images/gallery/*-sprite-*.webp) so they open fast.
 - Home "Afterglow" wall and the three highlight cards use your real gallery/highlight images.
 - About: portrait.webp and the eight experience-*.jpg files are included in images/. Their order is set in about.html.
@@ -40,3 +40,11 @@ Change the details inside <div class="connect"> on each page.
 - Afterglow flash rhythm: pulse() "1500 + random*900" ms
 - Philosophy zap: DRAW 900 / TOTAL 2300 ms (branches fork when the main bolt reaches them)
 - Preloader shows once per browser session. Respects prefers-reduced-motion.
+
+## Link preview + favicon
+- Sharing the site link shows images/og-preview.jpg (1200x630) with your title and philosophy line.
+- The preview tags assume the site lives at https://kayelloi.github.io/K-Portfolio/ . If your repo or URL is
+  different, find-and-replace that address in the four .html files.
+- Favicon: save a square PNG (512x512 works well) as images/favicon.png and it appears in the browser tab.
+- After publishing, link previews can be cached by apps; Facebook's Sharing Debugger and LinkedIn's Post Inspector
+  can refresh them.

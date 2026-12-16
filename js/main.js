@@ -18,6 +18,7 @@
   let sTarget = scrollY, sCurrent = scrollY, sRunning = false;
   const maxY = () => document.documentElement.scrollHeight - innerHeight;
   const sTick = () => {
+    if (!sRunning) return; // discard a frame resumed from the browser's back/forward cache
     sCurrent += (sTarget - sCurrent) * 0.18;           // ~300ms settle: smooth, never sluggish
     if (Math.abs(sTarget - sCurrent) < 0.5) { sCurrent = sTarget; sRunning = false; }
     window.scrollTo(0, sCurrent);
@@ -351,15 +352,6 @@
     img.addEventListener("load", () => fig.classList.remove("is-empty"));
   });
 
-  // Load the documentary only after the visitor chooses to play it.
-  $$(".yt-launch").forEach((button) => button.addEventListener("click", () => {
-    const frame = button.closest(".yt")?.querySelector("iframe[data-src]");
-    if (!frame) return;
-    frame.src = frame.dataset.src;
-    frame.hidden = false;
-    button.closest(".yt").classList.add("is-playing");
-  }));
-
   // videos: same placeholder until the file exists; reels only play while on screen
   $$(".media video").forEach((v) => {
     const fig = v.closest(".media");
@@ -585,7 +577,7 @@
     const lb = $(".lightbox"), stage = $(".lightbox-stage", lb);
     const asset = (p) => (window.__KL_ASSET ? window.__KL_ASSET(p) : p);
     let idx = 0, deck = null;
-    const viewable = (t) => !t.classList.contains("is-hidden") && !t.classList.contains("tile-link");
+    const viewable = (t) => !t.classList.contains("is-hidden") && (!t.classList.contains("tile-link") || t.dataset.external === "true");
     const visible = () => $$(".tile", $(".masonry")).filter(viewable);
     const close = () => { lb.classList.remove("is-open"); stage.innerHTML = ""; deck = null; };
 
@@ -641,22 +633,14 @@
       go(1);
     };
 
-    // YouTube: thumbnail first, the player loads only when asked
+    // YouTube: gallery navigation shows a thumbnail linking to a new tab
     const renderVideo = (t) => {
       const id = t.dataset.yt, watch = `https://youtu.be/${id}`;
       const thumb = t.querySelector("img").getAttribute("src");
-      const play = window.__KL_PREVIEW
-        ? `<a class="yt-lb-play" href="${watch}" target="_blank" rel="noopener">▶ Watch on YouTube</a>`
-        : `<button class="yt-lb-play" type="button">▶ Play video</button>`;
+      const play = `<a class="yt-lb-play" href="${watch}" target="_blank" rel="noopener noreferrer">↗ Watch on YouTube</a>`;
       const ar = (t.style.getPropertyValue("--ar") || "16 / 9").split("/").map(Number);
       stage.innerHTML = `<div class="yt-lb" style="--yar:${ar[0] / ar[1]}"><img src="${thumb}" alt="${t.dataset.title}" />${play}</div>`;
-      const btn = $("button.yt-lb-play", stage);
-      if (btn) btn.addEventListener("click", () => {
-        const f = document.createElement("iframe");
-        f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
-        f.title = t.dataset.title; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
-        const box = $(".yt-lb", stage); box.classList.add("is-playing"); box.replaceChildren(f);
-      });
+
     };
 
     const show = (i) => {
@@ -762,6 +746,32 @@
 
   /* ---------- 13. Page transitions ---------- */
   const veil = $(".veil");
+  let navigationTimer = null;
+  let isLeaving = false;
+  const resetPageTransition = () => {
+    clearTimeout(navigationTimer);
+    navigationTimer = null;
+    isLeaving = false;
+    // Back/Forward can restore this exact document with the exit animation frozen at full blue.
+    if (veil) {
+      veil.getAnimations().forEach((animation) => animation.cancel());
+      veil.classList.remove("is-in", "is-out");
+      veil.style.removeProperty("transform");
+    }
+    sRunning = false;
+    sTarget = sCurrent = window.scrollY;
+  };
+  addEventListener("pagehide", resetPageTransition);
+  addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    resetPageTransition();
+    document.documentElement.classList.add("no-loader");
+    $(".loader")?.classList.add("is-done");
+    $(".nav")?.classList.remove("is-open");
+    if (menuBtn) { menuBtn.textContent = "Menu"; menuBtn.setAttribute("aria-expanded", "false"); }
+    // Let the browser restore its scroll position without the old smooth-scroll target pulling it back.
+    requestAnimationFrame(() => { if (!sRunning) sTarget = sCurrent = window.scrollY; });
+  });
   function go(href) {
     if (window.__KL_PREVIEW) { window.parent.postMessage({ kl: "nav", href }, "*"); return; }
     location.href = href;
@@ -773,9 +783,11 @@
     if (/^(mailto:|tel:|https?:)/.test(href)) return;
     if (href.startsWith("#")) { const t = $(href); if (t) { e.preventDefault(); scrollToEl(t); } return; }
     e.preventDefault();
-    if (reduce) return go(href);
+    if (isLeaving) return;
+    isLeaving = true;
+    if (reduce || !veil) return go(href);
     veil.classList.remove("is-out"); veil.classList.add("is-in");
-    setTimeout(() => go(href), 450);
+    navigationTimer = setTimeout(() => { navigationTimer = null; go(href); }, 450);
   });
 
   /* ---------- 14. Boot: preloader on first visit, veil on later pages ---------- */
