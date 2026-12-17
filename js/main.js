@@ -352,22 +352,42 @@
     img.addEventListener("load", () => fig.classList.remove("is-empty"));
   });
 
-  // videos: same placeholder until the file exists; reels only play while on screen
+  // videos: lazy-load reels and only play while on screen
   $$(".media video").forEach((v) => {
     const fig = v.closest(".media");
-    fig.dataset.file = v.dataset.name || (v.getAttribute("src") || "").split("/").pop();
+
+    fig.dataset.file = v.dataset.name ||
+      (v.dataset.src || v.getAttribute("src") || "").split("/").pop();
+
     v.addEventListener("error", () => fig.classList.add("is-empty"));
     v.addEventListener("loadeddata", () => fig.classList.remove("is-empty"));
-    if (v.error) fig.classList.add("is-empty");
-    if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => {
-      if (en.isIntersecting && !reduce) v.play().catch(() => {}); else v.pause();
-    }, { threshold: 0.25 }).observe(v);
-  });
 
-  $$("img[data-icon]").forEach((img) => {
-    const miss = () => img.classList.add("is-missing");
-    if (img.complete && img.naturalWidth === 0) miss();
-    img.addEventListener("error", miss);
+    if (v.error) fig.classList.add("is-empty");
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([en]) => {
+        if (en.isIntersecting) {
+
+          // Load the video only when approaching the viewport
+          if (v.dataset.src && !v.src) {
+            v.src = v.dataset.src;
+            v.load();
+          }
+
+          if (!reduce) v.play().catch(() => {});
+
+        } else {
+          v.pause();
+        }
+      }, {
+        threshold: 0.1,
+        rootMargin: "200px 0px"
+      }).observe(v);
+
+    } else {
+      // Fallback for browsers without IntersectionObserver
+      if (v.dataset.src) v.src = v.dataset.src;
+    }
   });
 
   /* ---------- 10b. Pinned horizontal highlights ---------- */
